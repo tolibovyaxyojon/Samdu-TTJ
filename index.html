@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Universitet Yotoqxonasini Boshqarish Tizimi</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg navbar-dark bg-primary shadow-sm sticky-top">
+    <div class="container">
+      <a class="navbar-brand fw-bold d-flex align-items-center gap-2" href="#">
+        <i class="bi bi-building-check fs-4"></i>
+        <span>SamDU Yotoqxona</span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav ms-auto nav-pills gap-1" id="sectionTabs" role="tablist">
+          <li class="nav-item">
+            <button class="nav-link active text-white" data-bs-toggle="tab" data-bs-target="#tab-dashboard" type="button">
+              <i class="bi bi-speedometer2 me-1"></i> Bosh sahifa
+            </button>
+          </li>
+          <li class="nav-item">
+            <button class="nav-link text-white" data-bs-toggle="tab" data-bs-target="#tab-students" type="button">
+              <i class="bi bi-people me-1"></i> Talabalar
+            </button>
+          </li>
+          <li class="nav-item">
+            <button class="nav-link text-white" data-bs-toggle="tab" data-bs-target="#tab-rooms" type="button">
+              <i class="bi bi-door-open me-1"></i> Xonalar
+            </button>
+          </li>
+          <li class="nav-item">
+            <button class="nav-link text-white" data-bs-toggle="tab" data-bs-target="#tab-allocations" type="button">
+              <i class="bi bi-journal-check me-1"></i> Joylashtirish & To‘lovlar
+            </button>
+          </li>
+          <li class="nav-item">
+            <button class="nav-link text-white" data-bs-toggle="tab" data-bs-target="#tab-vacancy" type="button">
+              <i class="bi bi-magic me-1"></i> Bo‘sh joylarni aniqlash
+            </button>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container py-4">
+    <div id="alertBox"></div>
+
+    <!-- Statistika kartochkalari -->
+    <div class="row g-3 mb-4">
+      <div class="col-6 col-lg-3">
+        <div class="card stat-card border-0 shadow-sm h-100">
+          <div class="card-body d-flex align-items-center justify-content-between">
+            <div>
+              <div class="text-muted small">Jami talabalar</div>
+              <h3 class="fw-bold mb-0" id="statStudents">0</h3>
+            </div>
+            <div class="stat-icon bg-primary-subtle text-primary">
+              <i class="bi bi-mortarboard-fill"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-6 col-lg-3">
+        <div class="card stat-card border-0 shadow-sm h-100">
+          <div class="card-body d-flex align-items-center justify-content-between">
+            <div>
+              <div class="text-muted small">Jami xonalar / o‘rinlar</div>
+              <h3 class="fw-bold mb-0"><span id="statRooms">0</span> <small class="fs-6 text-muted">/ <span id="statCapacity">0</span></small></h3>
+            </div>
+            <div class="stat-icon bg-info-subtle text-info">
+              <i class="bi bi-building"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-6 col-lg-3">
+        <div class="card stat-card border-0 shadow-sm h-100">
+          <div class="card-body d-flex align-items-center justify-content-between">
+            <div>
+              <div class="text-muted small">Bo‘sh o‘rinlar</div>
+              <h3 class="fw-bold text-success mb-0" id="statFreeSeats">0</h3>
+            </div>
+            <div class="stat-icon bg-success-subtle text-success">
+              <i class="bi bi-check-circle-fill"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-6 col-lg-3">
+        <div class="card stat-card border-0 shadow-sm h-100">
+          <div class="card-body d-flex align-items-center justify-content-between">
+            <div>
+              <div class="text-muted small">To‘langan / Qarzdor</div>
+              <h3 class="fw-bold mb-0"><span class="text-success" id="statPaid">0</span> <small class="fs-6 text-muted">/ <span class="text-danger" id="statUnpaid">0</span></small></h3>
+            </div>
+            <div class="stat-icon bg-warning-subtle text-warning">
+              <i class="bi bi-wallet2"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bo'limlar (Tabs) -->
+    <div class="tab-content">
+      <!-- 1. BOSH SAHIFA -->
+      <div class="tab-pane fade show active" id="tab-dashboard">
+        <div class="row g-4">
+          <div class="col-lg-7">
+            <div class="card border-0 shadow-sm h-100">
+              <div class="card-header bg-white fw-semibold d-flex justify-content-between align-items-center">
+                <span><i class="bi bi-grid-3x3-gap me-2 text-primary"></i>Xonalar bandligi holati</span>
+                <button class="btn btn-sm btn-outline-secondary" onclick="resetDemoData()" title="Boshlang‘ich ma’lumotlarni tiklash">
+                  <i class="bi bi-arrow-counterclockwise"></i> Namuna ma’lumotlar
+                </button>
+              </div>
+              <div class="card-body" id="dashboardRoomsGrid"></div>
+            </div>
+          </div>
+          <div class="col-lg-5">
+            <div class="card border-0 shadow-sm h-100">
+              <div class="card-header bg-white fw-semibold">
+                <i class="bi bi-lightning-charge me-2 text-success"></i>Tezkor bo‘sh joy tavsiyasi
+              </div>
+              <div class="card-body">
+                <p class="text-muted small">
+                  Tizim barcha xonalardagi umumiy sig‘im va band o‘rinlarni avtomatik hisoblab, bo‘sh o‘rin bor xonalarni aniqlaydi.
+                </p>
+                <div id="quickVacancyList"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. TALABALAR CRUD -->
+      <div class="tab-pane fade" id="tab-students">
+        <div class="row g-4">
+          <div class="col-lg-4">
+            <div class="card border-0 shadow-sm">
+              <div class="card-header bg-white fw-semibold" id="studentFormTitle">
+                <i class="bi bi-person-plus me-2 text-primary"></i>Yangi talaba qo‘shish
+              </div>
+              <div class="card-body">
+                <form id="studentForm">
+                  <input type="hidden" id="studentId" />
+                  <div class="mb-3">
+                    <label class="form-label">F.I.Sh. *</label>
+                    <input type="text" class="form-control" id="studentName" placeholder="Masalan: Karimov Sardor" required />
+                  </div>
+                  <div class="mb-3">
+                    <label class="form-label">Fakultet *</label>
+                    <input type="text" class="form-control" id="studentFaculty" placeholder="Masalan: Raqamli texnologiyalar" required />
+                  </div>
+                  <div class="row g-2 mb-3">
+                    <div class="col-5">
+                      <label class="form-label">Kurs *</label>
+                      <select class="form-select" id="studentCourse">
+                        <option value="1">1-kurs</option>
+                        <option value="2" selected>2-kurs</option>
+                        <option value="3">3-kurs</option>
+                        <option value="4">4-kurs</option>
+                      </select>
+                    </div>
+                    <div class="col-7">
+                      <label class="form-label">Telefon *</label>
+                      <input type="text" class="form-control" id="studentPhone" placeholder="+998901234567" required />
+                    </div>
+                  </div>
+                  <div class="d-flex gap-2">
+                    <button type="submit" class="btn btn-primary w-100" id="studentSubmitBtn">Saqlash</button>
+                    <button type="button" class="btn btn-outline-secondary d-none" id="studentCancelBtn" onclick="resetStudentForm()">Bekor qilish</button>
+                  </div>
+                </form>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-8">
+            <div class="card border-0 shadow-sm">
+              <div class="card-header bg-white d-flex flex-wrap gap-2 justify-content-between align-items-center">
+                <span class="fw-semibold"><i class="bi bi-people me-2 text-primary"></i>Talabalar ro‘yxati</span>
+                <input type="text" class="form-control form-control-sm w-auto" id="studentSearch" placeholder="Ism yoki fakultet bo‘yicha qidirish..." oninput="renderStudents()" />
+              </div>
+              <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                  <thead class="table-light">
+                    <tr>
+                      <th>#</th>
+                      <th>F.I.Sh.</th>
+                      <th>Fakultet / Kurs</th>
+                      <th>Telefon</th>
+                      <th>Holat</th>
+                      <th class="text-end">Amallar</th>
+                    </tr>
+                  </thead>
+                  <tbody id="studentsTableBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. XONALAR CRUD -->
+      <div class="tab-pane fade" id="tab-rooms">
+        <div class="row g-4">
+          <div class="col-lg-4">
+            <div class="card border-0 shadow-sm">
+              <div class="card-header bg-white fw-semibold" id="roomFormTitle">
+                <i class="bi bi-plus-square me-2 text-primary"></i>Yangi xona qo‘shish
+              </div>
+              <div class="card-body">
+                <form id="roomForm">
+                  <input type="hidden" id="roomId" />
+                  <div class="mb-3">
+                    <label class="form-label">Xona raqami *</label>
+                    <input type="text" class="form-control" id="roomNumber" placeholder="Masalan: 105-A" required />
+                  </div>
+                  <div class="row g-2 mb-3">
+                    <div class="col-6">
+                      <label class="form-label">Qavat *</label>
+                      <input type="number" class="form-control" id="roomFloor" min="1" max="12" value="1" required />
+                    </div>
+                    <div class="col-6">
+                      <label class="form-label">Sig‘imi (o‘rin) *</label>
+                      <input type="number" class="form-control" id="roomCapacity" min="1" max="10" value="4" required />
+                    </div>
+                  </div>
+                  <div class="mb-3">
+                    <label class="form-label">Oylik to‘lov (so‘m) *</label>
+                    <input type="number" class="form-control" id="roomPrice" min="0" step="10000" value="250000" required />
+                  </div>
+                  <div class="d-flex gap-2">
+                    <button type="submit" class="btn btn-primary w-100" id="roomSubmitBtn">Saqlash</button>
+                    <button type="button" class="btn btn-outline-secondary d-none" id="roomCancelBtn" onclick="resetRoomForm()">Bekor qilish</button>
+                  </div>
+                </form>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-8">
+            <div class="card border-0 shadow-sm">
+              <div class="card-header bg-white d-flex flex-wrap gap-2 justify-content-between align-items-center">
+                <span class="fw-semibold"><i class="bi bi-door-open me-2 text-primary"></i>Xonalar katalogi</span>
+                <div class="d-flex gap-2">
+                  <select class="form-select form-select-sm" id="roomFilter" onchange="renderRooms()">
+                    <option value="all">Barcha xonalar</option>
+                    <option value="free">Faqat bo‘sh joyi borlar</option>
+                    <option value="full">To‘lgan xonalar</option>
+                  </select>
+                  <input type="text" class="form-control form-control-sm" id="roomSearch" placeholder="Xona raqami..." oninput="renderRooms()" />
+                </div>
+              </div>
+              <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                  <thead class="table-light">
+                    <tr>
+                      <th>Xona</th>
+                      <th>Qavat</th>
+                      <th>Sig‘im</th>
+                      <th>Band / Bo‘sh</th>
+                      <th>Oylik narx</th>
+                      <th class="text-end">Amallar</th>
+                    </tr>
+                  </thead>
+                  <tbody id="roomsTableBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4. JOYLASHTIRISH & TO'LOVLAR CRUD -->
+      <div class="tab-pane fade" id="tab-allocations">
+        <div class="row g-4">
+          <div class="col-lg-4">
+            <div class="card border-0 shadow-sm">
+              <div class="card-header bg-white fw-semibold">
+                <i class="bi bi-person-check me-2 text-primary"></i>Talabani xonaga joylashtirish
+              </div>
+              <div class="card-body">
+                <form id="allocationForm">
+                  <div class="mb-3">
+                    <label class="form-label">Joylashtirilmagan talaba *</label>
+                    <select class="form-select" id="allocStudentId" required></select>
+                  </div>
+                  <div class="mb-3">
+                    <label class="form-label">Bo‘sh joyi bor xona *</label>
+                    <select class="form-select" id="allocRoomId" required></select>
+                  </div>
+                  <div class="mb-3">
+                    <label class="form-label">Joylashgan sana *</label>
+                    <input type="date" class="form-control" id="allocDate" required />
+                  </div>
+                  <div class="mb-3">
+                    <label class="form-label">To‘lov holati *</label>
+                    <select class="form-select" id="allocPaymentStatus">
+                      <option value="To‘langan">To‘langan</option>
+                      <option value="Qarzdor">Qarzdor</option>
+                    </select>
+                  </div>
+                  <button type="submit" class="btn btn-success w-100">
+                    <i class="bi bi-check2-circle me-1"></i> Joylashtirish
+                  </button>
+                </form>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-8">
+            <div class="card border-0 shadow-sm">
+              <div class="card-header bg-white d-flex flex-wrap gap-2 justify-content-between align-items-center">
+                <span class="fw-semibold"><i class="bi bi-journal-check me-2 text-primary"></i>Joylashtirish va to‘lovlar jadvali</span>
+                <input type="text" class="form-control form-control-sm w-auto" id="allocSearch" placeholder="Talaba yoki xona qidirish..." oninput="renderAllocations()" />
+              </div>
+              <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                  <thead class="table-light">
+                    <tr>
+                      <th>Talaba</th>
+                      <th>Xona</th>
+                      <th>Sana</th>
+                      <th>Oylik summa</th>
+                      <th>To‘lov holati</th>
+                      <th class="text-end">Amallar</th>
+                    </tr>
+                  </thead>
+                  <tbody id="allocationsTableBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5. BO'SH JOYLARNI AVTOMATIK ANIQLASH MODULI -->
+      <div class="tab-pane fade" id="tab-vacancy">
+        <div class="card border-0 shadow-sm mb-4">
+          <div class="card-header bg-white d-flex flex-wrap justify-content-between align-items-center gap-2">
+            <div>
+              <h5 class="mb-0 fw-bold text-primary"><i class="bi bi-cpu me-2"></i>Bo‘sh joylarni avtomatik aniqlash moduli</h5>
+              <small class="text-muted">Alohida ajratilgan mantiqiy modul (keyinchalik Microservice / Serverless REST API ga chiqariladigan qism)</small>
+            </div>
+            <button class="btn btn-primary" onclick="runAutoVacancyCheck()">
+              <i class="bi bi-arrow-repeat me-1"></i> Qayta hisoblash
+            </button>
+          </div>
+          <div class="card-body">
+            <div class="row g-3 align-items-end mb-4 bg-light p-3 rounded-3">
+              <div class="col-md-5">
+                <label class="form-label fw-semibold">Talabani avtomatik bo‘sh xonaga biriktirish:</label>
+                <select class="form-select" id="autoAssignStudent"></select>
+              </div>
+              <div class="col-md-4">
+                <label class="form-label fw-semibold">Qavat bo‘yicha afzallik:</label>
+                <select class="form-select" id="autoAssignFloor">
+                  <option value="any">Istalgan qavat (eng bo‘sh xona)</option>
+                  <option value="1">1-qavat</option>
+                  <option value="2">2-qavat</option>
+                  <option value="3">3-qavat</option>
+                </select>
+              </div>
+              <div class="col-md-3">
+                <button class="btn btn-success w-100" onclick="autoAssignStudentToBestRoom()">
+                  <i class="bi bi-magic me-1"></i> Avto-joylashtirish
+                </button>
+              </div>
+            </div>
+
+            <div class="table-responsive">
+              <table class="table table-bordered align-middle mb-0">
+                <thead class="table-primary">
+                  <tr>
+                    <th>Xona raqami</th>
+                    <th>Qavat</th>
+                    <th>Umumiy sig‘im</th>
+                    <th>Band o‘rinlar</th>
+                    <th>Bo‘sh o‘rinlar</th>
+                    <th>Bandlik foizi</th>
+                    <th>Holat</th>
+                  </tr>
+                </thead>
+                <tbody id="vacancyReportBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="text-center text-muted py-3 border-top bg-white mt-5 small">
+    Universitet yotoqxonasini boshqarish tizimi &bull; 20-variant &bull; HTML5, CSS3, Bootstrap 5, JavaScript
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/vacancyService.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
